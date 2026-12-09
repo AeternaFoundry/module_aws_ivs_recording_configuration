@@ -14,6 +14,9 @@ Optional:
     - thumbnail_configuration (block):
         - recording_mode (optional)
         - target_interval_seconds (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -30,6 +33,10 @@ EOT
     thumbnail_configuration = optional(object({
       recording_mode          = optional(string)
       target_interval_seconds = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {

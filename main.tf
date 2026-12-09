@@ -20,5 +20,13 @@ resource "aws_ivs_recording_configuration" "ivs_recording_configurations" {
       target_interval_seconds = thumbnail_configuration.value.target_interval_seconds
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
